@@ -6,6 +6,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+https://github.com/user-attachments/assets/972cee06-b4f7-4a3e-acab-d28cfc2e66aa
 
 ## Why PB Spec Kit?
 
