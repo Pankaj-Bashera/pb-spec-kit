@@ -6,7 +6,13 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[🎬 Demo](https://github.com/user-attachments/assets/972cee06-b4f7-4a3e-acab-d28cfc2e66aa)
+
+<details>
+<summary>🎬 <strong>Watch Demo</strong></summary>
+
+https://github.com/user-attachments/assets/972cee06-b4f7-4a3e-acab-d28cfc2e66aa
+
+</details>
 
 ## Why PB Spec Kit?
 
@@ -103,6 +109,16 @@ Then follow the handoff prompts produced by each skill. The workflow keeps imple
 | `/pb.checklist` | Builds measurable completeness, edge-case, security, and acceptance checks. |
 | `/pb.analyze` | Cross-checks the specification, plan, tasks, and project rules for gaps or contradictions. |
 | `/pb.implement` | Executes tasks in dependency order and verifies work before marking tasks complete. |
+
+## Example Output
+
+See a complete end-to-end run in [`examples/test1/`](./examples/test1) building API rate-limiting middleware from scratch — including a real `/pb.analyze` catch that flagged unbounded in-memory bucket growth before implementation:
+
+- [Constitution](./examples/test1/.pb/constitution.md) — project stack, constraints, and testing rules
+- [Specification](./examples/test1/specs/001-api-rate-limiting/spec.md) — requirements, edge cases, and clarified decisions
+- [Technical Plan](./examples/test1/specs/001-api-rate-limiting/plan.md) — architecture, store interface, and file impact map
+- [Task List](./examples/test1/specs/001-api-rate-limiting/tasks.md) — ordered, dependency-tracked implementation tasks
+- [Checklist](./examples/test1/specs/001-api-rate-limiting/checklist.md) — security, capacity, and acceptance verification checks
 
 ## Generated Project Structure
 
