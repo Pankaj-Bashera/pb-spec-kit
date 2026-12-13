@@ -1,0 +1,17 @@
+{
+  "name": "pb-spec-kit",
+  "version": "1.0.0",
+  "description": "Spec-driven development skills and templates for AI coding agents.",
+  "type": "module",
+  "bin": {
+    "pb-spec": "./cli/index.js"
+  },
+  "files": [
+    "cli",
+    "skills",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
