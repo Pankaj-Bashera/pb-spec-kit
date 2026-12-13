@@ -20,15 +20,15 @@
 Run directly from GitHub inside the root of your project using `npx` (no global install required):
 
 ```bash
-npx github:<your-username>/pb-spec-kit init
+npx github:Pankaj-Bashera/pb-spec-kit init
 ```
 
 This defaults to GitHub Copilot. To target a different AI agent:
 
 ```bash
-npx github:<your-username>/pb-spec-kit init --agent claude
-npx github:<your-username>/pb-spec-kit init --agent cursor
-npx github:<your-username>/pb-spec-kit init --agent agents
+npx github:Pankaj-Bashera/pb-spec-kit init --agent claude
+npx github:Pankaj-Bashera/pb-spec-kit init --agent cursor
+npx github:Pankaj-Bashera/pb-spec-kit init --agent agents
 ```
 
 Re-running `init` updates your skills and `.pb/templates/` to the latest version without overwriting `.pb/constitution.md` or existing `specs/` folders.
@@ -141,7 +141,7 @@ Usage: pb-spec init [--agent <copilot|claude|cursor|agents>]
 | `pb-spec init --agent agents` | Installs nested agent skill directories. |
 | `pb-spec --help` | Displays CLI usage. |
 
-*(Prefix commands with `npx github:<your-username>/pb-spec-kit` if not installed locally via `npm link`.)*
+*(Prefix commands with `npx github:Pankaj-Bashera/pb-spec-kit` if not installed locally via `npm link`.)*
 
 ## Requirements
 
