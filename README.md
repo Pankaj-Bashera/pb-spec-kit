@@ -13,41 +13,27 @@
 - **Agent agnostic** — supports GitHub Copilot, Claude, Cursor, and general agent skill layouts.
 - **Constitution-first** — captures project rules once and applies them throughout the workflow.
 - **Built for review** — generates explicit checkpoints for ambiguities, quality checks, and cross-artifact analysis.
-- **Small and portable** — just Node.js, Markdown workflows, and a copy-once CLI.
-
-## Installation
-
-### From npm
-
-```bash
-npm install -g pb-spec-kit
-```
-
-### From a local checkout
-
-```bash
-cd pb-spec-kit
-npm install
-npm link
-```
+- **Small and portable** — zero external dependencies; just Node.js, Markdown workflows, and a copy-once CLI.
 
 ## Quick Start
 
-Initialize PB Spec Kit in the root of your project:
+Run directly from GitHub inside the root of your project using `npx` (no global install required):
 
 ```bash
-pb-spec init
+npx github:<your-username>/pb-spec-kit init
 ```
 
-This is the GitHub Copilot default. To target a different AI agent:
+This defaults to GitHub Copilot. To target a different AI agent:
 
 ```bash
-pb-spec init --agent claude
-pb-spec init --agent cursor
-pb-spec init --agent agents
+npx github:<your-username>/pb-spec-kit init --agent claude
+npx github:<your-username>/pb-spec-kit init --agent cursor
+npx github:<your-username>/pb-spec-kit init --agent agents
 ```
 
-The available agents are:
+Re-running `init` updates your skills and `.pb/templates/` to the latest version without overwriting `.pb/constitution.md` or existing `specs/` folders.
+
+### Supported Agents
 
 | Agent | Installed skills | Templates |
 | --- | --- | --- |
@@ -55,6 +41,18 @@ The available agents are:
 | `claude` | `.claude/commands/*.md` | `.pb/templates/` |
 | `cursor` | `.cursor/commands/*.md` | `.pb/templates/` |
 | `agents` | `.agents/skills/<skill>/SKILL.md` | `.pb/templates/` |
+
+### Local Installation (Optional)
+
+If you want `pb-spec` available globally from a local clone:
+
+```bash
+git clone https://github.com/Pankaj-Bashera/pb-spec-kit.git
+cd pb-spec-kit
+npm link
+```
+
+Then run `pb-spec init` in any project directory.
 
 ## Your Workflow
 
@@ -64,22 +62,22 @@ PB Spec Kit uses a guided, one-step-at-a-time workflow:
 Idea
   |
   v
-/pb.specify ----> specification
+/pb.specify ----> specification (and constitution on first run)
   |
   v
-/pb.clarify ----> resolved requirements
+/pb.clarify ----> resolved requirements (optional, if ambiguities exist)
   |
   v
-/pb.plan --------> implementation plan
+/pb.plan -------> implementation plan
   |
   v
-/pb.tasks -------> executable task list
+/pb.tasks ------> executable task list
   |
   v
-/pb.checklist ---> verification criteria
+/pb.checklist --> verification criteria (optional)
   |
   v
-/pb.analyze -----> consistency review
+/pb.analyze ----> consistency review
   |
   v
 /pb.implement --> built and tested feature
@@ -124,8 +122,7 @@ your-project/
         ├── spec.md
         ├── plan.md
         ├── tasks.md
-        ├── checklist.md
-        └── research.md
+        └── checklist.md
 ```
 
 The constitution captures project-wide rules such as architecture, testing expectations, security constraints, and prohibited patterns. Specifications describe **what** and **why**; plans and tasks explain **how**.
@@ -143,6 +140,8 @@ Usage: pb-spec init [--agent <copilot|claude|cursor|agents>]
 | `pb-spec init --agent cursor` | Installs Cursor command files. |
 | `pb-spec init --agent agents` | Installs nested agent skill directories. |
 | `pb-spec --help` | Displays CLI usage. |
+
+*(Prefix commands with `npx github:<your-username>/pb-spec-kit` if not installed locally via `npm link`.)*
 
 ## Requirements
 
